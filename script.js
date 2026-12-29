@@ -9,35 +9,54 @@ function getComputerChoice(){
         return "scissors";
     }
 }
-console.log(getComputerChoice());
 function getHumanChoice(){
     const HumanChoice = prompt("Choose rock, paper, or scissors:");
     return HumanChoice;
 }
-console.log(getHumanChoice());
-let humanscore = 0;
-let computerscore = 0;
+function playGame() {
+  let humanScore = 0;
+  let computerScore = 0;
 
-function playRound(humanChoice, computerChoice){
+  function playRound(humanChoice, computerChoice) {
+    if (!humanChoice) return;
     const human = humanChoice.toLowerCase();
 
-    if (human === getComputerChoice){
-        console.log("It's a tie! You both chose ${human}.")
-    }else if(
-        human === "rock"  && getComputerChoice === "scissors" ||
-        human === "paper" && computerChoice === "rock" ||
-        human === "scissors" && computerChoice === "paper"
-
-    ){
-        humanscore++;
-        console.log(`You win! ${human} beats $(computerChoice}.`)
-    }else{
-        computerscore++;
-        console.log(`You lose! ${computerChoice} beats ${human}.`);
+    if (human === computerChoice) {
+      console.log(`It's a tie! You both chose ${human}.`);
+    } else if (
+      (human === "rock" && computerChoice === "scissors") ||
+      (human === "paper" && computerChoice === "rock") ||
+      (human === "scissors" && computerChoice === "paper")
+    ) {
+      humanScore++;
+      console.log(`You win! ${human} beats ${computerChoice}.`);
+    } else {
+      computerScore++;
+      console.log(`You lose! ${computerChoice} beats ${human}.`);
     }
+  }
 
+  function playSingleRound() {
+    const humanSelection = getHumanChoice();
+    const computerSelection = getComputerChoice();
+    playRound(humanSelection, computerSelection);
+  }
+
+  playSingleRound();
+  playSingleRound();
+  playSingleRound();
+  playSingleRound();
+  playSingleRound();
+
+  console.log(`Final Score -> You: ${humanScore} | Computer: ${computerScore}`);
+
+  if (humanScore > computerScore) {
+    console.log("Congratulations! You won the game!");
+  } else if (computerScore > humanScore) {
+    console.log("Game over! The computer won the game.");
+  } else {
+    console.log("The game ended in a tie!");
+  }
 }
-const humanSelection = getHumanChoice();
-const computerSelection = getComputerChoice();
 
-playRound(humanSelection, computerSelection);
+playGame();
